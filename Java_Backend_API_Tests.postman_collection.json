@@ -1,0 +1,856 @@
+{
+	"info": {
+		"_postman_id": "java-backend-test-collection",
+		"name": "Java Backend API - Complete Test Suite",
+		"description": "Complete test suite demonstrating production-grade validation, error handling, and edge case coverage for Java developer interview test.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Health & GET Endpoints",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["health"]
+						},
+						"description": "Verify server is running"
+					}
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Returns all users in the system"
+					}
+				},
+				{
+					"name": "Get User by ID (Valid)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users", "1"]
+						},
+						"description": "Get user with ID 1 (John Doe)"
+					}
+				},
+				{
+					"name": "Get User by ID (Not Found)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users/999",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users", "999"]
+						},
+						"description": "Should return 404 with ResourceNotFoundException"
+					}
+				},
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Returns all tasks"
+					}
+				},
+				{
+					"name": "Get Tasks (Filter by Status)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tasks?status=pending",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending"
+								}
+							]
+						},
+						"description": "Filter tasks by status (pending)"
+					}
+				},
+				{
+					"name": "Get Tasks (Filter by User)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tasks?userId=1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Filter tasks by user ID"
+					}
+				},
+				{
+					"name": "Get Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stats",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "stats"]
+						},
+						"description": "Get system statistics"
+					}
+				}
+			],
+			"description": "Basic GET operations and health checks"
+		},
+		{
+			"name": "2. Create User - Happy Path",
+			"item": [
+				{
+					"name": "✓ Create User (Developer)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"role\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 201 Created with user object"
+					}
+				},
+				{
+					"name": "✓ Create User (Designer)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Bob Smith\",\n  \"email\": \"bob@example.com\",\n  \"role\": \"designer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 201 Created"
+					}
+				},
+				{
+					"name": "✓ Create User (Manager - Uppercase)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Carol Manager\",\n  \"email\": \"carol@example.com\",\n  \"role\": \"MANAGER\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Tests case-insensitive role parsing. Expected: 201 Created"
+					}
+				}
+			],
+			"description": "Valid user creation scenarios"
+		},
+		{
+			"name": "3. Create User - Validation Errors",
+			"item": [
+				{
+					"name": "✗ Missing Name",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\",\n  \"email\": \"test@example.com\",\n  \"role\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Name is required"
+					}
+				},
+				{
+					"name": "✗ Invalid Email Format",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"not-an-email\",\n  \"role\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Invalid email format (@Email validation)"
+					}
+				},
+				{
+					"name": "✗ Duplicate Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Another John\",\n  \"email\": \"john@example.com\",\n  \"role\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Email 'john@example.com' is already in use (custom business validation)"
+					}
+				},
+				{
+					"name": "✗ Invalid Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"role\": \"invalid-role\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Invalid role: 'invalid-role'. Must be one of: developer, designer, manager"
+					}
+				},
+				{
+					"name": "✗ Name Too Long (101 chars)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"AAAAAAAAAABBBBBBBBBBCCCCCCCCCCDDDDDDDDDDEEEEEEEEEEAAAAAAAAAABBBBBBBBBBCCCCCCCCCCDDDDDDDDDDEEEEEEEEEE1\",\n  \"email\": \"test@example.com\",\n  \"role\": \"developer\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Name must not exceed 100 characters (@Size validation)"
+					}
+				},
+				{
+					"name": "✗ Multiple Validation Errors",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"role\": \"\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						},
+						"description": "Expected: 400 - Multiple field-level validation errors in array"
+					}
+				}
+			],
+			"description": "Bean Validation and business validation error scenarios"
+		},
+		{
+			"name": "4. Create Task - Happy Path",
+			"item": [
+				{
+					"name": "✓ Create Task (Pending)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Implement authentication feature\",\n  \"status\": \"pending\",\n  \"userId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 201 Created with task object"
+					}
+				},
+				{
+					"name": "✓ Create Task (In Progress)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Design user interface\",\n  \"status\": \"in-progress\",\n  \"userId\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 201 Created"
+					}
+				},
+				{
+					"name": "✓ Create Task (Case Insensitive)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test uppercase status\",\n  \"status\": \"COMPLETED\",\n  \"userId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Tests case-insensitive enum parsing. Expected: 201 Created"
+					}
+				}
+			],
+			"description": "Valid task creation scenarios"
+		},
+		{
+			"name": "5. Create Task - Validation Errors",
+			"item": [
+				{
+					"name": "✗ Missing Title",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"\",\n  \"status\": \"pending\",\n  \"userId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - Title is required (@NotBlank)"
+					}
+				},
+				{
+					"name": "✗ Invalid Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test Task\",\n  \"status\": \"invalid-status\",\n  \"userId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - Invalid status: 'invalid-status'. Must be one of: pending, in-progress, completed"
+					}
+				},
+				{
+					"name": "✗ Negative User ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test Task\",\n  \"status\": \"pending\",\n  \"userId\": -1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - User ID must be positive (@Positive validation)"
+					}
+				},
+				{
+					"name": "✗ Zero User ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test Task\",\n  \"status\": \"pending\",\n  \"userId\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - User ID must be positive"
+					}
+				},
+				{
+					"name": "✗ Non-existent User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test Task\",\n  \"status\": \"pending\",\n  \"userId\": 999\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - User with ID 999 not found (business validation)"
+					}
+				},
+				{
+					"name": "✗ Missing User ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Test Task\",\n  \"status\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks"]
+						},
+						"description": "Expected: 400 - User ID is required (@NotNull)"
+					}
+				}
+			],
+			"description": "Task creation validation error scenarios"
+		},
+		{
+			"name": "6. Update Task - Happy Path",
+			"item": [
+				{
+					"name": "✓ Update Status Only",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Partial update - only status. Expected: 200 OK"
+					}
+				},
+				{
+					"name": "✓ Update Title Only",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated authentication feature\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Partial update - only title. Expected: 200 OK"
+					}
+				},
+				{
+					"name": "✓ Update Multiple Fields",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Complete redesign of UI\",\n  \"status\": \"in-progress\",\n  \"userId\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/2",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "2"]
+						},
+						"description": "Update all fields. Expected: 200 OK"
+					}
+				},
+				{
+					"name": "✓ Empty Body (No Change)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "No fields provided - task unchanged. Expected: 200 OK"
+					}
+				}
+			],
+			"description": "Valid partial update scenarios"
+		},
+		{
+			"name": "7. Update Task - Validation Errors",
+			"item": [
+				{
+					"name": "✗ Non-existent Task ID",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"completed\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/999",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "999"]
+						},
+						"description": "Expected: 404 - Task with ID 999 not found (ResourceNotFoundException)"
+					}
+				},
+				{
+					"name": "✗ Whitespace-Only Title",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"    \"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Expected: 400 - Title cannot be empty or whitespace-only (service-layer validation)"
+					}
+				},
+				{
+					"name": "✗ Whitespace-Only Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"   \"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Expected: 400 - Status cannot be empty or whitespace-only"
+					}
+				},
+				{
+					"name": "✗ Invalid Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"invalid\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Expected: 400 - Invalid status"
+					}
+				},
+				{
+					"name": "✗ Negative User ID",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": -5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Expected: 400 - User ID must be positive (@Positive)"
+					}
+				},
+				{
+					"name": "✗ Non-existent User ID",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 999\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tasks/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tasks", "1"]
+						},
+						"description": "Expected: 400 - User with ID 999 not found"
+					}
+				}
+			],
+			"description": "Update operation validation error scenarios"
+		}
+	]
+}
